@@ -5,14 +5,14 @@ const scheme = "opencode://"
 const parseLink = (input: string) => {
   if (!input.startsWith(scheme)) return
   const path = input.slice(scheme.length)
-  const index = path.search(/[/?#]/)
-  const host = index === -1 ? path : path.slice(0, index)
+  const sep = path.search(/[/?#]/)
+  const host = sep === -1 ? path : path.slice(0, sep)
   if (!host) return
-  const query = input.indexOf("?")
-  const hash = query === -1 ? -1 : input.indexOf("#", query)
+  const q = input.indexOf("?")
+  const h = q === -1 ? -1 : input.indexOf("#", q)
   return {
     host,
-    search: new URLSearchParams(query === -1 ? "" : input.slice(query + 1, hash === -1 ? undefined : hash)),
+    search: new URLSearchParams(q === -1 ? "" : input.slice(q + 1, h === -1 ? undefined : h)),
   }
 }
 
