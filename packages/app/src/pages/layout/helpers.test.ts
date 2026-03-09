@@ -26,6 +26,11 @@ describe("layout deep links", () => {
     expect(parseDeepLink("opencode://open-project?directory=/tmp/demo")).toBe("/tmp/demo")
   })
 
+  test("parses open-project deep links with Windows paths", () => {
+    expect(parseDeepLink("opencode://open-project?directory=C:\\Users\\demo\\repo")).toBe("C:\\Users\\demo\\repo")
+    expect(parseDeepLink("opencode://open-project?directory=C:%5CUsers%5Cdemo%5Crepo")).toBe("C:\\Users\\demo\\repo")
+  })
+
   test("ignores non-project deep links", () => {
     expect(parseDeepLink("opencode://other?directory=/tmp/demo")).toBeUndefined()
     expect(parseDeepLink("https://example.com")).toBeUndefined()
@@ -66,6 +71,16 @@ describe("layout deep links", () => {
     expect(parseNewSessionDeepLink("opencode://new-session?directory=/tmp/demo&prompt=hello%20world")).toEqual({
       directory: "/tmp/demo",
       prompt: "hello world",
+    })
+  })
+
+  test("parses new-session deep links with Windows paths", () => {
+    expect(parseNewSessionDeepLink("opencode://new-session?directory=D:\\dev\\repo&prompt=ship%20it")).toEqual({
+      directory: "D:\\dev\\repo",
+      prompt: "ship it",
+    })
+    expect(parseNewSessionDeepLink("opencode://new-session?directory=D:%5Cdev%5Crepo")).toEqual({
+      directory: "D:\\dev\\repo",
     })
   })
 
